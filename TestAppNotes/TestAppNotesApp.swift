@@ -6,12 +6,20 @@
 //
 
 import SwiftUI
+import CoreData
 
 @main
 struct TestAppNotesApp: App {
+
+    @State private var dataController = DataController()
+    @State private var alertManager = AlertManager()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NotesListView()
+                .environment(alertManager)
+                .environment(dataController)
+                .alertModifier(alertManager: alertManager)
         }
     }
 }
